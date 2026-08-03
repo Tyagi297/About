@@ -1,430 +1,774 @@
-<html data-type="html" data-identifier="2349d27b-2374-4cae-a9d9-99189f59779e" data-title="Shubham Tyagi — Analyst, Learning Data Analytics" data-version="18" width="1200" height="900" imagemodel="imagen-4"><head>
+<html data-type="html" data-identifier="e7c91a24-3f6d-4b8e-9a02-5db6c1f8a3e1" data-title="Shubham Tyagi — Analyst - Campaign Execution" data-version="5" width="1200" height="900"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   :root {
-    --bg: #f4f0ff;
-    --tile: rgba(255,255,255,0.72);
-    --tile-solid: #ffffff;
-    --text: #2b2440;
-    --text-soft: #5f5876;
-    --muted: #918aa6;
-    --p1: #ff9ec7;
-    --p2: #a78bfa;
-    --p3: #7dd3fc;
-    --p4: #86efac;
-    --p5: #fde047;
-    --p6: #fdba74;
-    --heading: #201a33;
-    --line: rgba(120,100,180,0.16);
-    --shadow: 0 10px 30px rgba(120,90,200,0.14);
+    --deep: #0d3b3b;
+    --teal: #12706b;
+    --teal-soft: #1c948c;
+    --amber: #d99a2b;
+    --amber-soft: #e8b95c;
+    --clay: #b4674a;
+    --bg: #f7f4ee;
+    --surface: #fffdf9;
+    --card: #f2ede4;
+    --nav-bg: rgba(247,244,238,0.9);
+    --text: #3b4340;
+    --heading: #14201e;
+    --muted: #7c837e;
+    --border: #e0d9cc;
+    --shadow: rgba(13,59,59,0.13);
+    --glow: rgba(28,148,140,0.14);
   }
-  [data-theme="dark"] {
-    --bg: #16111f;
-    --tile: rgba(40,32,58,0.66);
-    --tile-solid: #221a32;
-    --text: #efe9ff;
-    --text-soft: #c3badd;
-    --muted: #8a7fa8;
-    --p1: #f472b6;
-    --p2: #a78bfa;
-    --p3: #38bdf8;
-    --p4: #4ade80;
-    --p5: #facc15;
-    --p6: #fb923c;
-    --heading: #ffffff;
-    --line: rgba(180,150,255,0.16);
-    --shadow: 0 12px 34px rgba(0,0,0,0.4);
+
+  html[data-theme="dark"] {
+    --deep: #061c1c;
+    --bg: #0d1615;
+    --surface: #121e1d;
+    --card: #182726;
+    --nav-bg: rgba(13,22,21,0.88);
+    --text: #c3ccc7;
+    --heading: #f3efe6;
+    --muted: #869089;
+    --border: #263634;
+    --shadow: rgba(0,0,0,0.55);
+    --glow: rgba(217,154,43,0.16);
   }
+
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    color: var(--text);
-    background: var(--bg);
-    line-height: 1.6;
-    overflow-x: hidden;
-    transition: background .6s ease, color .6s ease;
-    position: relative;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.68;
+    overflow-x: hidden; transition: background .45s ease, color .45s ease;
   }
   a { text-decoration: none; color: inherit; }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .eyebrow {
+    display: block; font-size: .72rem; font-weight: 700; letter-spacing: 2.6px;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 10px;
+  }
 
-  /* MESH GRADIENT BACKGROUND */
-  .mesh { position: fixed; inset: -30%; z-index: -2; filter: blur(70px); opacity: .8; }
-  .mesh span { position: absolute; border-radius: 50%; }
-  .mesh .b1 { width: 44vw; height: 44vw; left: -6%; top: -6%; background: var(--p1); animation: drift1 17s ease-in-out infinite alternate; }
-  .mesh .b2 { width: 40vw; height: 40vw; right: -8%; top: 4%; background: var(--p2); animation: drift2 20s ease-in-out infinite alternate; }
-  .mesh .b3 { width: 38vw; height: 38vw; left: 20%; bottom: -10%; background: var(--p3); animation: drift3 15s ease-in-out infinite alternate; }
-  .mesh .b4 { width: 30vw; height: 30vw; right: 10%; bottom: -6%; background: var(--p4); animation: drift1 22s ease-in-out infinite alternate; }
-  @keyframes drift1 { to { transform: translate(6%, 8%) scale(1.15); } }
-  @keyframes drift2 { to { transform: translate(-8%, 6%) scale(1.1); } }
-  @keyframes drift3 { to { transform: translate(5%, -8%) scale(1.2); } }
+  /* CURSOR GLOW */
+  .cursor-glow {
+    position: fixed; top: 0; left: 0; width: 400px; height: 400px;
+    border-radius: 50%; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, var(--glow), transparent 62%);
+    transform: translate(-50%, -50%); opacity: 0;
+    transition: opacity .5s ease; filter: blur(14px);
+  }
+  .cursor-glow.on { opacity: 1; }
 
-  /* PROGRESS */
-  .progress-bar { position: fixed; top: 0; left: 0; height: 4px; width: 0%; background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3)); z-index: 200; transition: width .1s linear; }
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--teal), var(--amber));
+    z-index: 300; transition: width .1s linear;
+    box-shadow: 0 0 12px rgba(217,154,43,0.6);
+  }
 
   /* NAV */
-  header { position: sticky; top: 0; z-index: 100; padding: 14px 0; }
-  .nav { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
-    background: var(--tile); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
-  .logo { font-weight: 700; font-size: 1.15rem; color: var(--heading); display: flex; align-items: center; gap: 10px; }
-  .logo .blob { width: 26px; height: 26px; border-radius: 40% 60% 65% 35% / 45% 45% 55% 55%; background: linear-gradient(135deg, var(--p1), var(--p2)); animation: morph 6s ease-in-out infinite; }
-  @keyframes morph { 0%,100% { border-radius: 40% 60% 65% 35% / 45% 45% 55% 55%; } 50% { border-radius: 60% 40% 35% 65% / 55% 60% 40% 45%; } }
+  header {
+    position: sticky; top: 0; z-index: 200;
+    background: var(--nav-bg); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown .7s cubic-bezier(.2,.9,.3,1) both;
+    transition: background .45s ease, border-color .45s ease, box-shadow .3s ease, padding .3s ease;
+  }
+  header.shrunk { box-shadow: 0 6px 26px rgba(13,59,59,0.09); }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .nav { max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: padding .3s ease; }
+  header.shrunk .nav { padding: 10px 24px; }
+  .logo { font-family: Georgia, serif; font-weight: 700; font-size: 1.22rem; color: var(--heading); letter-spacing: .3px; }
+  .logo em { font-style: normal; color: var(--teal-soft); }
+  html[data-theme="dark"] .logo em { color: var(--amber-soft); }
   .nav-right { display: flex; align-items: center; gap: 18px; }
-  .nav-links { display: flex; gap: 8px; }
-  .nav-links a { font-size: .82rem; font-weight: 500; color: var(--text-soft); padding: 7px 14px; border-radius: 30px; transition: background .3s, color .3s; }
-  .nav-links a:hover { background: var(--p2); color: #fff; }
-  .menu-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--text); }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a {
+    color: var(--text); font-weight: 600; font-size: .74rem; letter-spacing: 1.4px;
+    text-transform: uppercase; position: relative; transition: color .25s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -7px; width: 0; height: 2px;
+    background: var(--amber); transition: width .35s ease;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  html[data-theme="dark"] .nav-links a:hover { color: var(--amber-soft); }
+  .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+  .nav-links a.active { color: var(--teal); }
+  html[data-theme="dark"] .nav-links a.active { color: var(--amber-soft); }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--heading); }
 
-  /* THEME TOGGLE */
-  .theme-toggle { position: relative; width: 54px; height: 28px; border-radius: 30px; cursor: pointer; border: none; background: linear-gradient(135deg, var(--p5), var(--p6)); overflow: hidden; }
-  [data-theme="dark"] .theme-toggle { background: linear-gradient(135deg, var(--p2), var(--p3)); }
-  .theme-toggle .knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: .75rem; transition: transform .45s cubic-bezier(.68,-0.55,.27,1.55); box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
-  [data-theme="dark"] .theme-toggle .knob { transform: translateX(26px); }
+  .theme-btn {
+    width: 40px; height: 40px; border-radius: 4px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--heading); flex-shrink: 0; overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,1.4,.4,1), background .3s, border-color .3s, box-shadow .3s;
+  }
+  .theme-btn:hover { transform: translateY(-3px); border-color: var(--amber); box-shadow: 0 8px 20px var(--shadow); }
+  .theme-btn .icon { display: block; animation: popIn .45s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes popIn { from { transform: scale(0) rotate(-90deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  /* HERO */
+  .hero {
+    background: var(--deep); color: #f6f2e8;
+    padding: 118px 24px 104px; position: relative; overflow: hidden; text-align: left;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(circle at 22% 28%, rgba(28,148,140,.42), transparent 58%),
+                radial-gradient(circle at 82% 72%, rgba(217,154,43,.30), transparent 55%),
+                radial-gradient(circle at 62% 12%, rgba(180,103,74,.22), transparent 50%);
+    animation: breathe 18s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100% { transform: scale(1) translate(0,0); }
+    50% { transform: scale(1.16) translate(-22px,14px); }
+  }
+  .hero::after {
+    content: ''; position: absolute; right: -140px; bottom: -140px; width: 420px; height: 420px;
+    border-radius: 50%; border: 1px solid rgba(246,242,232,.14); z-index: 1;
+    animation: pulse 9s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: .8; } 50% { transform: scale(1.18); opacity: .35; } }
 
-  /* BENTO GRID */
-  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
-  .tile { background: var(--tile); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s; }
-  .tile:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(120,90,200,0.24); }
-  .tile.reveal { opacity: 0; transform: translateY(40px) scale(.96); transition: opacity .7s ease, transform .7s cubic-bezier(.34,1.56,.64,1); }
-  .tile.reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
-  .tile.reveal.visible:hover { transform: translateY(-6px); }
+  .lines-overlay {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .1;
+    background-image: repeating-linear-gradient(90deg, rgba(246,242,232,.6) 0 1px, transparent 1px 74px);
+    animation: linesMove 26s linear infinite;
+  }
+  @keyframes linesMove { to { background-position: 74px 0; } }
 
-  .col-2 { grid-column: span 2; }
-  .col-3 { grid-column: span 3; }
-  .col-4 { grid-column: span 4; }
-  .row-2 { grid-row: span 2; }
+  .rings { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: flex; align-items: center; justify-content: flex-end; padding-right: 8%; }
+  .ring { position: absolute; border: 1px solid rgba(246,242,232,.12); border-radius: 50%; animation: spin linear infinite; }
+  .ring::before {
+    content: ''; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--amber-soft); box-shadow: 0 0 12px var(--amber-soft); transform: translateX(-50%);
+  }
+  .ring.r1 { width: 300px; height: 300px; animation-duration: 26s; }
+  .ring.r2 { width: 470px; height: 470px; animation-duration: 40s; animation-direction: reverse; }
+  .ring.r3 { width: 660px; height: 660px; animation-duration: 56s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  .tile-label { font-size: .72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--p2); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  .tile-label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--p1); }
+  .particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .particle { position: absolute; border-radius: 50%; background: rgba(232,185,92,0.34); animation: float linear infinite; }
+  @keyframes float {
+    0% { transform: translateY(108vh) translateX(0) scale(.5); opacity: 0; }
+    14% { opacity: 1; } 86% { opacity: 1; }
+    100% { transform: translateY(-130px) translateX(46px) scale(1.1); opacity: 0; }
+  }
 
-  /* HERO TILE */
-  .hero-tile { background: linear-gradient(135deg, var(--p2), var(--p1)); color: #fff; border: none; display: flex; flex-direction: column; justify-content: center; min-height: 260px; }
-  .hero-tile .kicker { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; opacity: .9; margin-bottom: 12px; }
-  .hero-tile h1 { font-size: 3.6rem; font-weight: 700; line-height: 1.05; margin-bottom: 8px; }
-  .hero-tag { font-size: 1.1rem; font-weight: 500; min-height: 1.5em; opacity: .95; }
-  .hero-tag .cursorc { animation: blink .8s steps(1) infinite; }
+  .hero-inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 3; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 9px; font-size: .72rem; font-weight: 700;
+    letter-spacing: 2.4px; text-transform: uppercase; color: #f6f2e8;
+    border: 1px solid rgba(246,242,232,0.26); padding: 8px 16px; border-radius: 3px;
+    margin-bottom: 26px; animation: fadeInUp .8s ease both; background: rgba(246,242,232,.05);
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber-soft); animation: blip 2.4s ease-in-out infinite; }
+  @keyframes blip { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.7); opacity: .45; } }
+
+  .hero-inner h1 {
+    font-family: Georgia, 'Times New Roman', serif; font-weight: 400;
+    font-size: 4.1rem; margin-bottom: 14px; line-height: 1.04; letter-spacing: -1px;
+  }
+  .hero-inner h1 .ltr {
+    display: inline-block; opacity: 0; transform: translateY(34px);
+    animation: letterIn .8s cubic-bezier(.2,1.1,.3,1) forwards;
+    transition: color .3s, transform .35s;
+  }
+  .hero-inner h1 .ltr:hover { color: var(--amber-soft); transform: translateY(-7px); }
+  @keyframes letterIn { to { opacity: 1; transform: translateY(0); } }
+  .rule { width: 0; height: 2px; background: var(--amber); margin: 4px 0 18px; animation: ruleGrow 1.1s cubic-bezier(.2,.9,.3,1) 1s forwards; }
+  @keyframes ruleGrow { to { width: 92px; } }
+  .hero-tag {
+    display: inline-block; font-size: .95rem; font-weight: 600; letter-spacing: 2.4px;
+    text-transform: uppercase; color: var(--amber-soft); min-height: 1.6em;
+  }
+  .cursor { display: inline-block; width: 2px; background: var(--amber-soft); animation: blink .85s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .hero-tile .emoji-wave { font-size: 2.6rem; display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out infinite; }
-  @keyframes wave { 0%,60%,100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 30% { transform: rotate(14deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } }
+  .hero-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .hero-contact a {
+    display: inline-flex; align-items: center; gap: 8px; color: #f6f2e8;
+    background: rgba(246,242,232,0.06); border: 1px solid rgba(246,242,232,.16);
+    padding: 10px 17px; border-radius: 3px; font-size: .84rem; letter-spacing: .3px;
+    opacity: 0; transform: translateY(20px);
+    animation: pillIn .6s cubic-bezier(.2,1.3,.35,1) forwards;
+    transition: background .3s, transform .3s, border-color .3s, color .3s;
+  }
+  @keyframes pillIn { to { opacity: 1; transform: translateY(0); } }
+  .hero-contact a:hover { background: var(--amber); border-color: var(--amber); color: #14201e; transform: translateY(-4px); }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* CONTACT MINI TILES */
-  .contact-mini { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: .92rem; color: var(--text); }
-  .contact-mini .ic { width: 40px; height: 40px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: var(--tile-solid); box-shadow: var(--shadow); transition: transform .35s; }
-  .tile:hover .contact-mini .ic { transform: rotate(-8deg) scale(1.1); }
+  /* SECTIONS */
+  section { padding: 84px 24px; position: relative; overflow: hidden; transition: background .45s ease; }
+  .container { max-width: 1080px; margin: 0 auto; position: relative; z-index: 2; }
+  .bg-alt { background: var(--surface); }
+
+  .aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .22; animation: drift ease-in-out infinite; }
+  html[data-theme="dark"] .blob { opacity: .16; }
+  .blob.b1 { width: 330px; height: 330px; background: var(--teal-soft); top: -100px; left: -80px; animation-duration: 19s; }
+  .blob.b2 { width: 280px; height: 280px; background: var(--amber); bottom: -110px; right: -70px; animation-duration: 23s; animation-delay: -5s; }
+  .blob.b3 { width: 230px; height: 230px; background: var(--clay); top: 42%; right: 26%; animation-duration: 27s; animation-delay: -10s; }
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(38px,-30px) scale(1.12); }
+    66% { transform: translate(-26px,24px) scale(.92); }
+  }
+
+  .section-title {
+    font-family: Georgia, 'Times New Roman', serif; font-weight: 400;
+    font-size: 2.15rem; color: var(--heading); margin-bottom: 36px;
+    position: relative; letter-spacing: -.4px; transition: color .45s ease;
+  }
+  .section-title::after {
+    content: ''; display: block; width: 0; height: 2px; background: var(--amber);
+    margin-top: 14px; transition: width 1s cubic-bezier(.2,.9,.3,1) .15s;
+  }
+  .visible .section-title::after, .reveal.visible .section-title::after { width: 68px; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .85s cubic-bezier(.2,.9,.3,1), transform .85s cubic-bezier(.2,.9,.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .stagger > * { opacity: 0; transform: translateY(30px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,1,.3,1); }
+  .stagger.visible > * { opacity: 1; transform: translateY(0); }
 
   /* SUMMARY */
-  .summary-text { font-size: 1.12rem; color: var(--text-soft); }
-  .summary-text b { color: var(--heading); font-weight: 600; }
+  .summary-text { font-size: 1.09rem; max-width: 900px; margin-bottom: 22px; }
+  .summary-text strong { color: var(--heading); font-weight: 600; }
+  .summary-block {
+    background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--amber);
+    border-radius: 4px; padding: 26px 28px; max-width: 900px;
+    position: relative; overflow: hidden; transition: transform .35s, box-shadow .35s;
+  }
+  .summary-block:hover { transform: translateX(7px); box-shadow: 0 16px 38px var(--shadow); }
+  .summary-block::after {
+    content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+    animation: shimmer 5.2s ease-in-out infinite;
+  }
+  html[data-theme="dark"] .summary-block::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); }
+  @keyframes shimmer { 0% { left: -60%; } 58% { left: 140%; } 100% { left: 140%; } }
+  .summary-block p { position: relative; z-index: 2; }
 
-  /* COMPETENCY LIST */
-  .comp-list { display: flex; flex-direction: column; gap: 12px; }
-  .comp-row { display: flex; align-items: center; gap: 12px; font-size: .98rem; color: var(--text); transition: transform .25s; }
-  .comp-row:hover { transform: translateX(6px); }
-  .comp-row .ce { font-size: 1.3rem; width: 32px; text-align: center; }
+  /* MARQUEE */
+  .marquee-wrap { background: var(--deep); padding: 16px 0; overflow: hidden; position: relative; border-top: 1px solid rgba(246,242,232,.08); border-bottom: 1px solid rgba(246,242,232,.08); }
+  .marquee { display: flex; width: max-content; animation: slide 30s linear infinite; }
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .marquee span {
+    color: #f6f2e8; font-weight: 600; font-size: .78rem; letter-spacing: 2.2px;
+    text-transform: uppercase; padding: 0 24px; white-space: nowrap; opacity: .88;
+  }
+  .marquee span i { color: var(--amber-soft); font-style: normal; opacity: .9; }
 
-  /* EXPERIENCE */
-  .exp-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
-  .exp-title { font-size: 1.35rem; font-weight: 700; color: var(--heading); }
-  .exp-date { font-size: .78rem; font-weight: 600; color: #fff; background: var(--p2); padding: 5px 14px; border-radius: 30px; height: fit-content; }
-  .exp-company { color: var(--p1); font-weight: 600; margin-bottom: 16px; }
-  .exp-body ul { list-style: none; }
-  .exp-body li { position: relative; padding-left: 26px; margin-bottom: 9px; color: var(--text-soft); font-size: .96rem; transition: color .25s; }
-  .exp-body li::before { content: '✦'; position: absolute; left: 0; color: var(--p2); }
-  .exp-body li:hover { color: var(--text); }
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px;
+    background: linear-gradient(var(--teal), var(--amber));
+    transform: scaleY(0); transform-origin: top; transition: transform 1.5s cubic-bezier(.2,.9,.3,1) .2s;
+  }
+  .timeline.visible::before { transform: scaleY(1); }
+  .job { position: relative; opacity: 0; transform: translateX(-34px); transition: opacity .85s ease .5s, transform .85s cubic-bezier(.2,.9,.3,1) .5s; }
+  .timeline.visible .job { opacity: 1; transform: translateX(0); }
+  .job::before {
+    content: ''; position: absolute; left: -34px; top: 7px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--amber); z-index: 2;
+  }
+  .timeline.visible .job::before { animation: dotPulse 2.6s ease-in-out infinite; }
+  @keyframes dotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(217,154,43,0.55); }
+    70% { box-shadow: 0 0 0 14px rgba(217,154,43,0); }
+    100% { box-shadow: 0 0 0 0 rgba(217,154,43,0); }
+  }
+  .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .job-title { font-family: Georgia, serif; font-size: 1.38rem; font-weight: 400; color: var(--heading); }
+  .job-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .job-date {
+    font-size: .72rem; color: var(--teal); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+    background: rgba(18,112,107,0.1); padding: 5px 13px; border-radius: 3px;
+  }
+  html[data-theme="dark"] .job-date { color: var(--amber-soft); background: rgba(217,154,43,0.12); }
+  .job-loc { font-size: .8rem; color: var(--muted); }
+  .job-company { color: var(--teal); font-weight: 600; font-style: italic; margin-bottom: 18px; font-size: .97rem; }
+  html[data-theme="dark"] .job-company { color: var(--amber-soft); }
+  .job ul { list-style: none; }
+  .job li { position: relative; padding-left: 26px; margin-bottom: 11px; font-size: .97rem; transition: transform .28s, color .28s; }
+  .job li::before {
+    content: ''; position: absolute; left: 0; top: .72em; width: 12px; height: 1px;
+    background: var(--amber); transition: width .28s;
+  }
+  .job li:hover { transform: translateX(7px); color: var(--heading); }
+  .job li:hover::before { width: 20px; }
 
-  /* STAT TILES */
-  .stat-tile { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .stat-emoji { font-size: 2rem; margin-bottom: 6px; display: inline-block; animation: bob 3s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-  .stat-num { font-size: 2.8rem; font-weight: 800; line-height: 1; background: linear-gradient(135deg, var(--p1), var(--p2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .stat-label { font-size: .85rem; color: var(--text-soft); margin-top: 8px; }
+  /* CARDS */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: 20px; }
+  .skill-grid { display: grid; gap: 20px; }
+  .edu-item, .skill-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 26px 28px; position: relative; overflow: hidden; will-change: transform;
+    transition: box-shadow .35s, border-color .35s, background .45s;
+  }
+  .edu-item::before, .skill-item::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(var(--teal), var(--amber));
+    transform: scaleY(0); transform-origin: bottom; transition: transform .45s;
+  }
+  .edu-item:hover::before, .skill-item:hover::before { transform: scaleY(1); }
+  .edu-item:hover, .skill-item:hover { box-shadow: 0 20px 44px var(--shadow); border-color: var(--amber); }
+  .edu-item .spot, .skill-item .spot {
+    position: absolute; width: 280px; height: 280px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, var(--glow), transparent 62%);
+    opacity: 0; transition: opacity .35s; transform: translate(-50%,-50%);
+  }
+  .edu-item:hover .spot, .skill-item:hover .spot { opacity: 1; }
+  .edu-item h4, .skill-item h4 {
+    font-family: Georgia, serif; font-weight: 400; color: var(--heading);
+    font-size: 1.16rem; margin-bottom: 8px; position: relative; z-index: 2;
+  }
+  .edu-item span { color: var(--muted); font-size: .88rem; position: relative; z-index: 2; }
+  .edu-item .inst { font-style: italic; }
+  .skill-item p { font-size: .97rem; position: relative; z-index: 2; }
+  .skill-num {
+    position: absolute; right: 20px; top: 12px; font-family: Georgia, serif;
+    font-size: 3.2rem; color: var(--border); z-index: 1; line-height: 1; transition: color .35s;
+  }
+  .skill-item:hover .skill-num { color: var(--amber-soft); }
 
-  /* SKILL PILLS */
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .pill { font-size: .84rem; font-weight: 500; padding: 8px 16px; border-radius: 30px; background: var(--tile-solid); border: 1px solid var(--line); color: var(--text); transition: all .3s cubic-bezier(.34,1.56,.64,1); cursor: default; }
-  .pill:nth-child(5n+1):hover { background: var(--p1); }
-  .pill:nth-child(5n+2):hover { background: var(--p2); }
-  .pill:nth-child(5n+3):hover { background: var(--p3); }
-  .pill:nth-child(5n+4):hover { background: var(--p4); }
-  .pill:nth-child(5n+5):hover { background: var(--p6); }
-  .pill:hover { color: #2b2440; transform: translateY(-4px) rotate(-2deg); border-color: transparent; }
-  .pill.learning { border-style: dashed; border-color: var(--p2); }
-  .skill-group { margin-bottom: 18px; }
-  .skill-group:last-child { margin-bottom: 0; }
-  .skill-group h4 { font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  /* CONTACT */
+  .contact { background: var(--deep); color: #f6f2e8; text-align: center; }
+  .contact-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(28,148,140,.32), transparent 58%),
+                radial-gradient(circle at 74% 66%, rgba(217,154,43,.26), transparent 55%);
+    animation: breathe 20s ease-in-out infinite;
+  }
+  .contact .section-title { color: #f6f2e8; }
+  .contact .section-title::after { margin-left: auto; margin-right: auto; }
+  .contact-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 14px 28px; border-radius: 3px;
+    font-weight: 600; font-size: .84rem; letter-spacing: .5px; position: relative; overflow: hidden; cursor: pointer;
+    transition: transform .3s cubic-bezier(.2,1.2,.35,1), box-shadow .3s, background .3s, color .3s;
+  }
+  .btn-primary { background: var(--amber); color: #14201e; }
+  .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(217,154,43,0.42); }
+  .btn-outline { border: 1px solid rgba(246,242,232,0.32); color: #f6f2e8; }
+  .btn-outline:hover { background: rgba(246,242,232,0.1); border-color: var(--amber-soft); transform: translateY(-5px); }
+  .ripple {
+    position: absolute; border-radius: 50%; background: rgba(255,255,255,.45);
+    transform: translate(-50%,-50%) scale(0); animation: rippleOut .68s ease-out forwards; pointer-events: none;
+  }
+  @keyframes rippleOut { to { transform: translate(-50%,-50%) scale(14); opacity: 0; } }
 
-  /* EDU */
-  .edu-item { padding: 14px 0; border-bottom: 1px dashed var(--line); }
-  .edu-item:last-child { border-bottom: none; }
-  .edu-item h4 { font-size: 1.05rem; font-weight: 600; color: var(--heading); }
-  .edu-item span { font-size: .82rem; color: var(--muted); }
+  .confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 400; overflow: hidden; }
+  .confetti { position: absolute; width: 8px; height: 13px; border-radius: 1px; animation: confFall linear forwards; }
+  @keyframes confFall {
+    0% { transform: translate(0,0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), 88vh) rotate(var(--rot)); opacity: 0; }
+  }
 
-  /* CONTACT CTA TILE */
-  .cta-tile { background: linear-gradient(135deg, var(--p2), var(--p3)); color: #fff; border: none; text-align: center; }
-  .cta-tile h2 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
-  .cta-tile p { opacity: .92; margin-bottom: 20px; font-size: .98rem; }
-  .cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-  .btn { font-size: .85rem; font-weight: 600; padding: 12px 24px; border-radius: 30px; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; cursor: pointer; }
-  .btn-primary { background: #fff; color: var(--p2); }
-  .btn-primary:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
-  .btn-ghost { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
-  .btn-ghost:hover { background: rgba(255,255,255,0.3); transform: translateY(-4px) scale(1.05); }
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    color: var(--muted); text-align: center; padding: 30px 24px;
+    font-size: .76rem; letter-spacing: 1.8px; text-transform: uppercase;
+    transition: background .45s ease, border-color .45s ease;
+  }
 
-  footer { text-align: center; padding: 40px 20px 30px; color: var(--muted); font-size: .85rem; }
-  footer b { color: var(--p2); }
-
-  .section-heading { font-size: 1.9rem; font-weight: 700; color: var(--heading); margin: 50px 0 4px; }
-  .section-heading .accent { background: linear-gradient(135deg, var(--p1), var(--p2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .section-desc { color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
-
-  /* Back to top */
-  .top-btn { position: fixed; bottom: 26px; right: 26px; z-index: 150; width: 50px; height: 50px; border-radius: 18px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--p1), var(--p2)); color: #fff; font-size: 1.3rem; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(20px); transition: opacity .3s, transform .3s; }
+  .top-btn {
+    position: fixed; bottom: 26px; right: 26px; z-index: 250;
+    width: 50px; height: 50px; border-radius: 3px; border: none; cursor: pointer;
+    background: var(--teal); color: #f6f2e8;
+    font-size: 1.15rem; box-shadow: 0 8px 24px var(--shadow);
+    opacity: 0; pointer-events: none; transform: translateY(22px);
+    transition: opacity .35s, transform .35s cubic-bezier(.2,1.3,.35,1), background .3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  html[data-theme="dark"] .top-btn { background: var(--amber); color: #14201e; }
   .top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-  .top-btn:hover { transform: translateY(-4px) scale(1.1) rotate(8deg); }
+  .top-btn:hover { transform: translateY(-5px); }
+  .top-btn svg { position: absolute; inset: -5px; transform: rotate(-90deg); }
+  .top-btn circle { fill: none; stroke-width: 2; }
+  .top-btn .ring-bg { stroke: rgba(246,242,232,.22); }
+  .top-btn .ring-fg { stroke: var(--amber-soft); stroke-linecap: round; transition: stroke-dashoffset .1s linear; }
+  html[data-theme="dark"] .top-btn .ring-fg { stroke: #14201e; }
 
-  @media (max-width: 860px) {
-    .bento { grid-template-columns: repeat(2, 1fr); }
-    .col-3, .col-4 { grid-column: span 2; }
-    .hero-tile h1 { font-size: 2.6rem; }
-  }
-  @media (max-width: 560px) {
-    .nav-links { display: none; position: absolute; top: 74px; left: 20px; right: 20px; flex-direction: column; background: var(--tile-solid); padding: 16px; gap: 8px; border-radius: 20px; box-shadow: var(--shadow); }
-    .nav-links.open { display: flex; }
+  @media (max-width: 768px) {
+    .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; background: var(--surface); padding: 20px 24px; gap: 18px; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; animation: fadeInUp .35s ease; }
     .menu-toggle { display: block; }
-    .bento { grid-template-columns: 1fr; }
-    .col-2, .col-3, .col-4 { grid-column: span 1; }
+    .hero-inner h1 { font-size: 2.5rem; }
+    .hero { padding: 84px 20px 76px; }
+    .job-meta { align-items: flex-start; }
+    .ring.r3, .ring.r2 { display: none; }
+    .cursor-glow { display: none; }
+    .skill-num { display: none; }
   }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .tile.reveal { opacity: 1 !important; transform: none !important; }
+    .reveal, .stagger > *, .job, .hero-contact a, .hero-inner h1 .ltr { opacity: 1 !important; transform: none !important; }
+    .rule { width: 92px; }
+    .cursor-glow { display: none; }
   }
 </style>
 </head>
 <body>
-  <div class="mesh"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
   <div class="progress-bar" id="progressBar"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
 
-  <header>
-    <div class="wrap">
-      <nav class="nav">
-        <div class="logo"><span class="blob"></span> Shubham Tyagi</div>
-        <div class="nav-right">
-          <div class="nav-links" id="navLinks">
-            <a href="#about">About</a>
-            <a href="#competencies">Skills</a>
-            <a href="#experience">Work</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="knob" id="themeKnob">☀</span></button>
-          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <header id="siteHeader">
+    <nav class="nav">
+      <div class="logo">Shubham <em>Tyagi</em></div>
+      <div class="nav-right">
+        <div class="nav-links" id="navLinks">
+          <a href="#summary">Summary</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
         </div>
-      </nav>
-    </div>
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="icon" id="themeIcon">🌙</span></button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
   </header>
 
-  <div class="wrap">
-    <!-- HERO BENTO -->
-    <div class="bento">
-      <div class="tile hero-tile col-4 reveal">
-        <div class="kicker">Campaign Execution Analyst · Learning Data Analytics</div>
-        <h1>Hi, I'm Shubham <span class="emoji-wave">👋</span></h1>
-        <div class="hero-tag" id="typedTag"></div>
-      </div>
-
-      <div class="tile reveal">
-        <a href="mailto:st2972000@gmail.com" class="contact-mini"><span class="ic">✉️</span> Email</a>
-      </div>
-      <div class="tile reveal">
-        <a href="tel:+919582253886" class="contact-mini"><span class="ic">📞</span> Call</a>
-      </div>
-      <div class="tile reveal">
-        <a href="https://linkedin.com/in/shubham-tyagi-051782289" target="_blank" rel="noopener" class="contact-mini"><span class="ic">🔗</span> LinkedIn</a>
-      </div>
-      <div class="tile reveal">
-        <div class="contact-mini"><span class="ic">📍</span> New Delhi</div>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="lines-overlay"></div>
+    <div class="rings"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-inner" id="heroInner">
+      <span class="badge"><span class="dot"></span>New Delhi</span>
+      <h1 id="heroName">Shubham Tyagi</h1>
+      <div class="rule"></div>
+      <div><span class="hero-tag" id="typedTag"></span></div>
+      <div class="hero-contact" id="heroContact">
+        <a href="mailto:st2972000@gmail.com">✉️ st2972000@gmail.com</a>
+        <a href="tel:9582253886">📞 9582253886</a>
+        <a href="https://linkedin.com/in/shubham-tyagi-051782289" target="_blank" rel="noopener">in linkedin.com/in/shubham-tyagi-051782289</a>
       </div>
     </div>
+  </section>
 
-    <!-- ABOUT -->
-    <div id="about" class="section-heading">About <span class="accent">Me</span></div>
-    <p class="section-desc">Who I am and where I'm headed.</p>
-    <div class="bento">
-      <div class="tile col-4 reveal">
-        <div class="tile-label">Professional Summary</div>
-        <p class="summary-text">Detail-oriented <b>Campaign Execution Analyst</b> with hands-on experience in end-to-end campaign operations — deployment, scheduling, quality validation, and cross-regional coordination. With an <b>MCA background</b> and a genuine curiosity for working with data, I'm now <b>actively building my skills in data analytics</b> — learning SQL, Power BI, and data visualization — with the goal of transitioning into a <b>Data Analyst</b> role. I bring a strong eye for detail, a QA mindset, and a drive to keep learning.</p>
+  <!-- SUMMARY -->
+  <section id="summary" class="bg-alt reveal">
+    <div class="aurora"><span class="blob b1"></span><span class="blob b2"></span></div>
+    <div class="container">
+      <h2 class="section-title" id="summaryTitle"><span class="eyebrow">01</span>Summary</h2>
+      <p class="summary-text" id="summaryP1">Campaign Execution Analyst with 2+ years at <strong>VML (WPP Production)</strong>, working as a vendor delivery partner to <strong>Microsoft's global Events team</strong>. I manage campaign assets and deploy email communications across multiple regions using <strong>Adobe Marketo, MaSH and EMC (Dynamics-based)</strong>, with a strong focus on pre-launch review, testing and validation before campaigns go live.</p>
+      <div class="summary-block">
+        <p id="summaryP2"><strong>I am transitioning into a data analysis role.</strong> I hold an MCA in Computer Applications and am currently building skills in <strong>SQL, Excel and Power BI</strong>. What I bring from my current role is accuracy under deadline pressure, methodical checking, and daily experience working inside enterprise marketing platforms for a global client.</p>
       </div>
     </div>
+  </section>
 
-    <!-- COMPETENCIES + STATS -->
-    <div id="competencies" class="section-heading">Skills <span class="accent">&amp; Strengths</span></div>
-    <p class="section-desc">What I do well today, and what I'm learning next.</p>
-    <div class="bento">
-      <div class="tile col-2 reveal">
-        <div class="tile-label">Core Strengths</div>
-        <div class="comp-list">
-          <div class="comp-row"><span class="ce">⚙️</span> Campaign Asset Management &amp; Ad-Hoc Journeys</div>
-          <div class="comp-row"><span class="ce">📅</span> Email Deployment &amp; Scheduling</div>
-          <div class="comp-row"><span class="ce">🧪</span> QA, Testing &amp; Validation</div>
-          <div class="comp-row"><span class="ce">🌍</span> Cross-Regional Coordination</div>
-          <div class="comp-row"><span class="ce">🤝</span> Stakeholder Collaboration</div>
-        </div>
-      </div>
-      <div class="tile stat-tile reveal">
-        <span class="stat-emoji">⚙️</span>
-        <div class="stat-num"><span class="count" data-target="2" data-suffix="+">0</span></div>
-        <div class="stat-label">Years in campaign execution</div>
-      </div>
-      <div class="tile stat-tile reveal">
-        <span class="stat-emoji">🌍</span>
-        <div class="stat-num">Multi</div>
-        <div class="stat-label">Regions supported with localised campaigns</div>
-      </div>
-
-      <div class="tile col-4 reveal">
-        <div class="tile-label">Technical Toolkit</div>
-        <div class="skill-group">
-          <h4>Current Skills</h4>
-          <div class="pills"><span class="pill">Adobe Marketo</span><span class="pill">Campaign Execution</span><span class="pill">QA &amp; Validation</span><span class="pill">Attention to Detail</span><span class="pill">Stakeholder Collaboration</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Currently Learning <span style="text-transform:none; color:var(--p2);">(in progress)</span></h4>
-          <div class="pills"><span class="pill learning">SQL</span><span class="pill learning">Microsoft Power BI</span><span class="pill learning">Data Visualization</span><span class="pill learning">Excel for Analytics</span><span class="pill learning">Data Cleaning</span></div>
-        </div>
-      </div>
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee">
+      <span>Adobe Marketo <i>◆</i></span><span>MaSH <i>◆</i></span><span>EMC (Microsoft Dynamics-based) <i>◆</i></span><span>Excel <i>◆</i></span><span>SQL <i>◆</i></span><span>Power BI <i>◆</i></span><span>HTML <i>◆</i></span>
+      <span>Adobe Marketo <i>◆</i></span><span>MaSH <i>◆</i></span><span>EMC (Microsoft Dynamics-based) <i>◆</i></span><span>Excel <i>◆</i></span><span>SQL <i>◆</i></span><span>Power BI <i>◆</i></span><span>HTML <i>◆</i></span>
     </div>
+  </div>
 
-    <!-- EXPERIENCE -->
-    <div id="experience" class="section-heading">Work <span class="accent">Experience</span></div>
-    <p class="section-desc">Hands-on delivery of campaign operations for global clients.</p>
-    <div class="bento">
-      <div class="tile col-4 reveal">
-        <div class="exp-top">
-          <div class="exp-title">Analyst — Campaign Execution</div>
-          <div class="exp-date">Mar 2024 – Present</div>
-        </div>
-        <div class="exp-company">WPP Production · DLF Cyberpark, Gurugram</div>
-        <div class="exp-body">
+  <!-- PROFESSIONAL EXPERIENCE -->
+  <section id="experience" class="reveal">
+    <div class="aurora"><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="container">
+      <h2 class="section-title" id="expTitle"><span class="eyebrow">02</span>Professional Experience</h2>
+      <div class="timeline" id="timeline">
+        <div class="job">
+          <div class="job-head">
+            <span class="job-title">Analyst - Campaign Execution</span>
+            <span class="job-meta">
+              <span class="job-date">03/2024 – Present</span>
+              <span class="job-loc">DLF Cyberpark, Gurugram</span>
+            </span>
+          </div>
+          <div class="job-company">VML (WPP Production) — vendor delivery partner for Microsoft (Global Events Team)</div>
           <ul>
-            <li>Hands-on experience managing campaign assets, including Ad-Hoc Journeys.</li>
-            <li>Deployment and scheduling of email campaigns across different regions with requested content.</li>
-            <li>Testing how emails and landing pages appear across email clients.</li>
-            <li>Performing dedicated review, testing, and validation before a marketing campaign goes live.</li>
-            <li>Collaborating with cross-regional stakeholders to ensure accurate and timely execution.</li>
+            <li>Manage campaign assets, including ad-hoc journeys, within <strong>Adobe Marketo, MaSH and EMC (Dynamics)</strong>.</li>
+            <li>Deploy and schedule email communications to multiple regions with the requested content.</li>
+            <li>Perform dedicated review, testing and validation before marketing campaigns go live.</li>
+            <li>Test how emails and landing pages render across email clients and devices.</li>
+            <li>Check legal disclaimers and URLs on communications, including unsubscribe and privacy policy links.</li>
+            <li>Apply HTML content updates to email and landing-page templates.</li>
           </ul>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- EDUCATION + FOCUS -->
-    <div id="education" class="section-heading">Education <span class="accent">&amp; Goals</span></div>
-    <p class="section-desc">Academic background and where I'm heading next.</p>
-    <div class="bento">
-      <div class="tile col-2 reveal">
-        <div class="tile-label">Education</div>
-        <div class="edu-item"><h4>Master of Computer Applications (MCA)</h4><span>JIMS, New Delhi · 2022 – 2024</span></div>
-        <div class="edu-item"><h4>Bachelor of Computer Applications (BCA)</h4><span>IITM, New Delhi · 2019 – 2022</span></div>
-      </div>
-      <div class="tile col-2 reveal">
-        <div class="tile-label">Learning Goals</div>
-        <div class="edu-item"><h4>📊 Data Analytics Foundations</h4><span>Building skills in SQL, Power BI &amp; data visualization</span></div>
-        <div class="edu-item"><h4>🗄️ Hands-On Practice</h4><span>Working through datasets &amp; practice projects</span></div>
-        <div class="edu-item"><h4>🚀 Career Transition</h4><span>Working toward a future Data Analyst role</span></div>
-      </div>
-    </div>
-
-    <!-- CONTACT -->
-    <div id="contact" class="section-heading">Let's <span class="accent">Connect</span></div>
-    <p class="section-desc">Always open to learning and networking.</p>
-    <div class="bento">
-      <div class="tile cta-tile col-4 reveal">
-        <h2>Let's connect &amp; grow together ✨</h2>
-        <p>Currently learning data analytics and open to networking, mentorship, and learning opportunities.</p>
-        <div class="cta-btns">
-          <a class="btn btn-primary" id="emailBtn" href="mailto:st2972000@gmail.com">📧 Email Me</a>
-          <a class="btn btn-ghost" href="https://linkedin.com/in/shubham-tyagi-051782289" target="_blank" rel="noopener">🔗 LinkedIn</a>
-          <a class="btn btn-ghost" href="tel:+919582253886">📞 Call Me</a>
+  <!-- EDUCATION -->
+  <section id="education" class="bg-alt reveal">
+    <div class="aurora"><span class="blob b1"></span><span class="blob b3"></span></div>
+    <div class="container">
+      <h2 class="section-title" id="eduTitle"><span class="eyebrow">03</span>Education</h2>
+      <div class="edu-grid stagger" id="eduGrid">
+        <div class="edu-item tilt">
+          <span class="spot"></span>
+          <h4>Master of computer applications</h4>
+          <span class="inst">Jagan Institute of Management and Technology (JIMS)</span><br>
+          <span>09/2022 – 09/2024 · New Delhi</span>
+        </div>
+        <div class="edu-item tilt">
+          <span class="spot"></span>
+          <h4>Bachelor of computer application</h4>
+          <span class="inst">Institute of Innovation in Technology and Management (IITM)</span><br>
+          <span>08/2019 – 08/2022 · New Delhi</span>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <footer><p>© 2026 <b>Shubham Tyagi</b> · Campaign Execution Analyst · Learning Data Analytics · New Delhi, India</p></footer>
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="aurora"><span class="blob b3"></span><span class="blob b2"></span></div>
+    <div class="container">
+      <h2 class="section-title" id="skillTitle"><span class="eyebrow">04</span>Skills</h2>
+      <div class="skill-grid stagger" id="skillGrid">
+        <div class="skill-item tilt">
+          <span class="spot"></span><span class="skill-num serif">01</span>
+          <h4>Marketing Platforms (Hands-On, Daily Use)</h4>
+          <p>Adobe Marketo · MaSH · EMC (Microsoft Dynamics-based) — audience list builds, segmentation, deployment scheduling, journey configuration.</p>
+        </div>
+        <div class="skill-item tilt">
+          <span class="spot"></span><span class="skill-num serif">02</span>
+          <h4>Campaign &amp; Marketing Data</h4>
+          <p>Audience segmentation and list validation · suppression and opt-out handling · email engagement metrics (delivery, open rate, CTR, bounce, unsubscribe).</p>
+        </div>
+        <div class="skill-item tilt">
+          <span class="spot"></span><span class="skill-num serif">03</span>
+          <h4>Analytics Toolkit (Foundational — currently developing)</h4>
+          <p>Excel (PivotTables, [VLOOKUP/XLOOKUP], filtering, basic data cleaning) · SQL (SELECT, WHERE, JOIN, GROUP BY, aggregate functions) · Power BI (data import, basic visuals and dashboards)</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+  <!-- CONTACT -->
+  <section id="contact" class="contact reveal">
+    <div class="contact-bg"></div>
+    <div class="container">
+      <h2 class="section-title" id="contactTitle">Contact</h2>
+      <div class="contact-btns">
+        <a class="btn btn-primary rip" id="emailBtn" href="mailto:st2972000@gmail.com">✉️ st2972000@gmail.com</a>
+        <a class="btn btn-outline rip" href="tel:9582253886">📞 9582253886</a>
+        <a class="btn btn-outline rip" href="https://linkedin.com/in/shubham-tyagi-051782289" target="_blank" rel="noopener">in LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p id="footerText">Shubham Tyagi · Analyst - Campaign Execution · New Delhi</p>
+  </footer>
+
+  <button class="top-btn" id="topBtn" aria-label="Back to top">
+    <svg viewBox="0 0 60 60" width="60" height="60">
+      <circle class="ring-bg" cx="30" cy="30" r="27"></circle>
+      <circle class="ring-fg" id="ringFg" cx="30" cy="30" r="27" stroke-dasharray="169.6" stroke-dashoffset="169.6"></circle>
+    </svg>
+    <span>↑</span>
+  </button>
 
   <script>
-    // ---- Theme toggle ----
-    var root = document.documentElement, themeToggle = document.getElementById('themeToggle'), themeKnob = document.getElementById('themeKnob');
-    function applyTheme(m) { root.setAttribute('data-theme', m); themeKnob.textContent = m === 'dark' ? '🌙' : '☀'; }
-    var saved = null; try { saved = localStorage.getItem('shubham-theme-bento'); } catch (e) {}
-    if (!saved) saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    applyTheme(saved);
-    themeToggle.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* DARK MODE */
+    var themeBtn = document.getElementById('themeBtn');
+    var themeIcon = document.getElementById('themeIcon');
+    var root = document.documentElement;
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeIcon.textContent = t === 'dark' ? '☀️' : '🌙';
+      themeIcon.style.animation = 'none';
+      void themeIcon.offsetWidth;
+      themeIcon.style.animation = '';
+      themeBtn.setAttribute('title', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    var stored = null;
+    try { stored = localStorage.getItem('st-theme'); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+    themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next); try { localStorage.setItem('shubham-theme-bento', next); } catch (e) {}
+      applyTheme(next);
+      try { localStorage.setItem('st-theme', next); } catch (e) {}
     });
 
-    // ---- Mobile menu ----
-    var mt = document.getElementById('menuToggle'), links = document.getElementById('navLinks');
-    mt.addEventListener('click', function () { links.classList.toggle('open'); });
-    links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { links.classList.remove('open'); }); });
-
-    // ---- Progress bar + back to top ----
-    var progressBar = document.getElementById('progressBar'), topBtn = document.getElementById('topBtn');
-    window.addEventListener('scroll', function () {
-      var h = document.documentElement, s = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
-      progressBar.style.width = s + '%';
-      if (h.scrollTop > 400) topBtn.classList.add('show'); else topBtn.classList.remove('show');
+    /* MOBILE MENU */
+    var menuToggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', function () { navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { navLinks.classList.remove('open'); });
     });
+
+    /* LETTER-BY-LETTER NAME */
+    var nameEl = document.getElementById('heroName');
+    var nameText = nameEl.textContent;
+    nameEl.innerHTML = '';
+    nameText.split('').forEach(function (ch, i) {
+      var s = document.createElement('span');
+      s.className = 'ltr';
+      s.innerHTML = ch === ' ' ? '&nbsp;' : ch;
+      s.style.animationDelay = (0.2 + i * 0.05) + 's';
+      nameEl.appendChild(s);
+    });
+
+    /* HERO PILLS STAGGER */
+    document.querySelectorAll('#heroContact a').forEach(function (a, i) {
+      a.style.animationDelay = (1.25 + i * 0.12) + 's';
+    });
+
+    /* TYPING */
+    var phrase = 'Analyst - Campaign Execution';
+    var typed = document.getElementById('typedTag');
+    var ci = 0, deleting = false;
+    function typeLoop() {
+      if (!deleting) {
+        typed.innerHTML = phrase.substring(0, ci + 1) + '<span class="cursor">&nbsp;</span>';
+        ci++;
+        if (ci === phrase.length) { deleting = true; setTimeout(typeLoop, 2800); return; }
+      } else {
+        typed.innerHTML = phrase.substring(0, ci - 1) + '<span class="cursor">&nbsp;</span>';
+        ci--;
+        if (ci === 0) { deleting = false; setTimeout(typeLoop, 520); return; }
+      }
+      setTimeout(typeLoop, deleting ? 38 : 90);
+    }
+    setTimeout(typeLoop, 1100);
+
+    /* PARTICLES */
+    var pc = document.getElementById('particles');
+    for (var i = 0; i < 24; i++) {
+      var d = document.createElement('span');
+      d.className = 'particle';
+      var sz = Math.random() * 10 + 3;
+      d.style.width = sz + 'px'; d.style.height = sz + 'px';
+      d.style.left = Math.random() * 100 + '%';
+      d.style.animationDuration = (Math.random() * 15 + 9) + 's';
+      d.style.animationDelay = (Math.random() * 11) + 's';
+      pc.appendChild(d);
+    }
+
+    /* CURSOR GLOW */
+    var glow = document.getElementById('cursorGlow');
+    var gx = 0, gy = 0, cx = 0, cy = 0;
+    if (!reduce) {
+      window.addEventListener('mousemove', function (e) { gx = e.clientX; gy = e.clientY; glow.classList.add('on'); });
+      (function follow() {
+        cx += (gx - cx) * 0.11; cy += (gy - cy) * 0.11;
+        glow.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+        requestAnimationFrame(follow);
+      })();
+      document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
+    }
+
+    /* SCROLL */
+    var progressBar = document.getElementById('progressBar');
+    var topBtn = document.getElementById('topBtn');
+    var ringFg = document.getElementById('ringFg');
+    var header = document.getElementById('siteHeader');
+    var heroInner = document.getElementById('heroInner');
+    var CIRC = 169.6;
+    function onScroll() {
+      var h = document.documentElement;
+      var pct = h.scrollTop / (h.scrollHeight - h.clientHeight);
+      progressBar.style.width = (pct * 100) + '%';
+      ringFg.setAttribute('stroke-dashoffset', CIRC - CIRC * pct);
+      if (h.scrollTop > 420) { topBtn.classList.add('show'); } else { topBtn.classList.remove('show'); }
+      if (h.scrollTop > 40) { header.classList.add('shrunk'); } else { header.classList.remove('shrunk'); }
+      if (!reduce && h.scrollTop < 900) {
+        heroInner.style.transform = 'translateY(' + (h.scrollTop * 0.2) + 'px)';
+        heroInner.style.opacity = Math.max(0, 1 - h.scrollTop / 640);
+      }
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
     topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-    // ---- Typing effect ----
-    var phrases = ['Campaign Execution Analyst', 'Learning Data Analytics', 'Exploring SQL & Power BI', 'Curious about data & insights'];
-    var typed = document.getElementById('typedTag'), pi = 0, ci = 0, del = false;
-    (function loop() {
-      var c = phrases[pi];
-      if (!del) { typed.innerHTML = c.substring(0, ci + 1) + '<span class="cursorc">|</span>'; ci++; if (ci === c.length) { del = true; setTimeout(loop, 1500); return; } }
-      else { typed.innerHTML = c.substring(0, ci - 1) + '<span class="cursorc">|</span>'; ci--; if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; } }
-      setTimeout(loop, del ? 40 : 85);
-    })();
-
-    // ---- Reveal (stagger by index within each bento) ----
-    var reveals = document.querySelectorAll('.reveal');
+    /* SCROLL REVEAL */
+    var revealEls = document.querySelectorAll('.reveal, .stagger, #timeline');
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add('visible');
+        if (el.classList.contains('stagger')) {
+          Array.prototype.forEach.call(el.children, function (c, idx) { c.style.transitionDelay = (idx * 0.1) + 's'; });
+        }
+        obs.unobserve(el);
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.bento').forEach(function (b) {
-      Array.prototype.forEach.call(b.querySelectorAll('.reveal'), function (el, i) { el.style.transitionDelay = (i * 0.06) + 's'; });
-    });
-    reveals.forEach(function (el) { obs.observe(el); });
+    revealEls.forEach(function (el) { obs.observe(el); });
 
-    // ---- Counters ----
-    var counters = document.querySelectorAll('.count');
-    var cObs = new IntersectionObserver(function (entries) {
+    /* SCROLL SPY */
+    var spyIds = ['summary', 'experience', 'education', 'skills', 'contact'];
+    var spyObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          var el = en.target, target = parseInt(el.getAttribute('data-target'), 10), suf = el.getAttribute('data-suffix') || '', st = null;
-          function step(ts) { if (!st) st = ts; var p = Math.min((ts - st) / 1400, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.floor(e * target) + suf; if (p < 1) requestAnimationFrame(step); else el.textContent = target + suf; }
-          requestAnimationFrame(step); cObs.unobserve(el);
-        }
+        if (!en.isIntersecting) return;
+        navLinks.querySelectorAll('a').forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+        });
       });
-    }, { threshold: 0.5 });
-    counters.forEach(function (c) { cObs.observe(c); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spyIds.forEach(function (id) { var s = document.getElementById(id); if (s) spyObs.observe(s); });
 
-    // ---- Tile parallax tilt (subtle) ----
-    document.querySelectorAll('.tile').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        if (window.innerWidth < 860) return;
-        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'translateY(-6px) perspective(800px) rotateY(' + (x * 5) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+    /* 3D TILT + SPOTLIGHT */
+    if (!reduce) {
+      document.querySelectorAll('.tilt').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          var rx = (0.5 - py) * 7, ry = (px - 0.5) * 9;
+          card.style.transform = 'perspective(1000px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-5px)';
+          var spot = card.querySelector('.spot');
+          if (spot) { spot.style.left = (e.clientX - r.left) + 'px'; spot.style.top = (e.clientY - r.top) + 'px'; }
+        });
+        card.addEventListener('mouseleave', function () { card.style.transform = ''; });
       });
-      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    }
+
+    /* RIPPLE */
+    document.querySelectorAll('.rip').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var r = btn.getBoundingClientRect();
+        var sp = document.createElement('span');
+        sp.className = 'ripple';
+        sp.style.left = (e.clientX - r.left) + 'px';
+        sp.style.top = (e.clientY - r.top) + 'px';
+        sp.style.width = sp.style.height = '18px';
+        btn.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 720);
+      });
+    });
+
+    /* CONFETTI */
+    var layer = document.getElementById('confettiLayer');
+    var colors = ['#12706b', '#1c948c', '#d99a2b', '#e8b95c', '#b4674a', '#f6f2e8'];
+    document.getElementById('emailBtn').addEventListener('click', function (e) {
+      if (reduce) return;
+      for (var i = 0; i < 60; i++) {
+        var c = document.createElement('span');
+        c.className = 'confetti';
+        c.style.left = e.clientX + 'px';
+        c.style.top = e.clientY + 'px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.setProperty('--dx', (Math.random() * 600 - 300) + 'px');
+        c.style.setProperty('--rot', (Math.random() * 1080 - 540) + 'deg');
+        c.style.animationDuration = (Math.random() * 1.4 + 1.4) + 's';
+        c.style.animationDelay = (Math.random() * 0.2) + 's';
+        layer.appendChild(c);
+        setTimeout(function (el) { return function () { el.remove(); }; }(c), 3200);
+      }
     });
   </script>
 
